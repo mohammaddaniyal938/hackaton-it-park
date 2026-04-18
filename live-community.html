@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - HelpHub AI</title>
+    <link rel="stylesheet" href="./index.html">
+    <style>
+        :root {
+            --bg-body: #f9fafb;
+            --bg-card: #ffffff;
+            --primary-indigo: #6366f1;
+            --text-dark: #111827;
+            --text-grey: #6b7280;
+            --border-light: #e5e7eb;
+            --font-main: 'Inter', -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            display: flex;
+        }
+
+        /* Sidebar Component */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--border-light);
+            padding: 24px;
+            position: fixed;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 4px;
+            color: var(--text-grey);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .nav-item.active {
+            background: #f3f4f6;
+            color: var(--primary-indigo);
+        }
+
+        /* Main Content Area */
+        .main-container {
+            margin-left: 250px;
+            padding: 48px;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .page-header {
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .description {
+            color: var(--text-grey);
+            line-height: 1.6;
+        }
+
+        /* Notification Feed */
+        .notification-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: transform 0.2s;
+        }
+
+        .notification-card:hover {
+            border-color: var(--primary-indigo);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: #eef2ff;
+            color: var(--primary-indigo);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notif-content {
+            flex-grow: 1;
+        }
+
+        .notif-title {
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .notif-body {
+            color: var(--text-grey);
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .timestamp {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+
+        .live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ecfdf5;
+            color: #059669;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo"><span>H</span> HelpHub AI</div>
+        <div class="nav-item">Dashboard</div>
+        <div class="nav-item">Explore</div>
+        <div class="nav-item active">Notifications</div>
+    </div>
+
+    <div class="main-container">
+        <header class="page-header">
+            <h1>Notifications</h1>
+            <p class="description">Stay updated on requests, helpers, and trust signals. Track new matches, solved items, AI insights, and reputation changes in one place.</p>
+        </header>
+
+        <div class="live-badge">● Live updates</div>
+
+        <div class="notification-feed">
+            <div class="notification-card">
+                <div class="icon-box">✦</div>
+                <div class="notif-content">
+                    <div class="notif-title">New Match Found</div>
+                    <p class="notif-body">An AI-assisted helper has been matched to your recent request "Technical Architecture Review".</p>
+                    <div class="timestamp">2 minutes ago</div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="icon-box">✓</div>
+                <div class="notif-content">
+                    <div class="notif-title">Item Solved</div>
+                    <p class="notif-body">Your request regarding "Data Pipeline Sync" has been marked as resolved.</p>
+                    <div class="timestamp">1 hour ago</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

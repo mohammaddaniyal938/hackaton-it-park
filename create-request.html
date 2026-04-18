@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Request - HelpHub AI</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg-main: #f9fafb;
+            --text-dark: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --radius: 12px;
+            --font: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            font-family: var(--font);
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            margin: 0;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .nav-sidebar {
+            width: 260px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        /* Layout Container */
+        .content-wrapper {
+            flex: 1;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header { margin-bottom: 2.5rem; }
+        h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .subtitle { color: var(--text-muted); line-height: 1.5; }
+
+        /* Form Styling */
+        .form-group { margin-bottom: 1.5rem; }
+        label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .category-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .pill {
+            padding: 0.5rem 1.25rem;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .pill.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* AI Assistant Sidebar */
+        .ai-assistant-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 3rem;
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Buttons */
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-sidebar">
+        <strong>H HelpHub AI</strong>
+    </div>
+
+    <div class="content-wrapper">
+        <main>
+            <header>
+                <h1>Create Request</h1>
+                <p class="subtitle">Turn a rough problem into a clear help request. Use built-in AI suggestions for category, urgency, and tags.</p>
+            </header>
+
+            <form>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" placeholder="e.g., Need help debugging a React useEffect hook">
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="5" placeholder="Describe your challenge in detail..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <div class="category-grid">
+                        <div class="pill active">Web Development</div>
+                        <div class="pill">Design</div>
+                        <div class="pill">Career</div>
+                        <div class="pill">Academics</div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button type="button" class="btn-outline">Apply AI suggestions</button>
+                    <button type="submit" class="btn-primary">Publish request</button>
+                </div>
+            </form>
+        </main>
+
+        <aside class="ai-assistant-card">
+            <div class="ai-header">
+                <span>✦</span> AI Assistant
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+                I'm ready to help you polish your request. Start typing to see smart guidance, tag recommendations, and urgency analysis.
+            </p>
+        </aside>
+    </div>
+
+</body>
+</html>

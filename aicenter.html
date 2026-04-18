@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelpHub AI — AI Center</title>
+  <link rel="stylesheet" href="ai-center.css" />
+</head>
+<style>
+    /* ================================
+   HelpHub AI — ai-center.css
+   ================================ */
+
+/* === RESET & BASE === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #f0ede6;
+  color: #1e2124;
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* === NAVIGATION === */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 32px;
+  background: #ffffff;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e2124;
+}
+
+.nav-logo {
+  width: 28px;
+  height: 28px;
+  background: #1a6b5c;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+}
+
+.nav-link {
+  font-size: 13px;
+  color: #6b7280;
+  padding: 5px 14px;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.nav-link:hover {
+  background: #f3f4f6;
+  color: #1e2124;
+}
+
+.nav-link.active {
+  background: #1a6b5c;
+  color: #ffffff;
+}
+
+/* === CONTAINER === */
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 24px 60px;
+}
+
+/* === HERO === */
+.hero {
+  background: #1e2124;
+  border-radius: 14px;
+  padding: 32px 36px;
+  margin-bottom: 20px;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+  color: #9ca3af;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.hero-title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #ffffff;
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.hero-sub {
+  font-size: 13px;
+  color: #9ca3af;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* === STAT CARDS ROW === */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 20px 22px;
+}
+
+.stat-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: #1a6b5c;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.stat-value {
+  font-size: 36px;
+  font-weight: 600;
+  color: #1e2124;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.stat-value--text {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.stat-desc {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* === RECOMMENDATIONS PANEL === */
+.recommendations {
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  padding: 24px 28px;
+}
+
+.rec-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: #1a6b5c;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+.rec-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1e2124;
+  margin-bottom: 20px;
+  line-height: 1.3;
+}
+
+/* === RECOMMENDATION ITEMS === */
+.rec-item {
+  padding: 18px 0;
+  border-bottom: 0.5px solid rgba(0, 0, 0, 0.07);
+}
+
+.rec-item:first-of-type {
+  padding-top: 0;
+}
+
+.rec-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rec-item-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e2124;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.rec-item-desc {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.6;
+  margin-bottom: 12px;
+  font-weight: 400;
+}
+
+/* === TAGS === */
+.rec-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-weight: 400;
+  border: 0.5px solid transparent;
+}
+
+.tag-cat {
+  background: #e8f4f1;
+  color: #0f6e56;
+  border-color: #c6e6de;
+}
+
+.tag-high {
+  background: #fde8e8;
+  color: #a32d2d;
+  border-color: #f5c6c6;
+}
+
+.tag-medium {
+  background: #fef3e2;
+  color: #854f0b;
+  border-color: #fad9a0;
+}
+
+.tag-low {
+  background: #eaf3de;
+  color: #3b6d11;
+  border-color: #c6deb0;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .nav {
+    padding: 12px 16px;
+  }
+
+  .container {
+    padding: 16px 16px 40px;
+  }
+
+  .recommendations {
+    padding: 18px;
+  }
+}
+</style>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-brand">
+      <div class="nav-logo">H</div>
+      HelpHub AI
+    </div>
+    <div class="nav-links">
+      <a href="./index.html" class="nav-link">Dashboard</a>
+      <a href="./create-request.html" class="nav-link">Create Request</a>
+      <a href="./aicenter.html" class="nav-link active">AI Center</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <p class="hero-eyebrow">AI CENTER</p>
+      <h1 class="hero-title">See what the platform intelligence is<br>noticing.</h1>
+      <p class="hero-sub">AI-like insights summarize demand trends, helper readiness, urgency signals, and request recommendations.</p>
+    </div>
+
+    <!-- STAT CARDS ROW -->
+    <div class="stats-row">
+
+      <div class="stat-card">
+        <p class="stat-eyebrow">TREND PULSE</p>
+        <h2 class="stat-value stat-value--text">Web Development</h2>
+        <p class="stat-desc">Most common support area based on active community requests.</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-eyebrow">URGENCY WATCH</p>
+        <h2 class="stat-value">1</h2>
+        <p class="stat-desc">Requests currently flagged high priority by the urgency detector.</p>
+      </div>
+
+      <div class="stat-card">
+        <p class="stat-eyebrow">MENTOR POOL</p>
+        <h2 class="stat-value">2</h2>
+        <p class="stat-desc">Trusted helpers with strong response history and contribution signals.</p>
+      </div>
+
+    </div>
+
+    <!-- AI RECOMMENDATIONS PANEL -->
+    <div class="recommendations">
+      <p class="rec-eyebrow">AI RECOMMENDATIONS</p>
+      <h2 class="rec-title">Requests needing attention</h2>
+
+      <!-- Request 1 -->
+      <div class="rec-item">
+        <h3 class="rec-item-title">Need help making my portfolio responsive before demo day</h3>
+        <p class="rec-item-desc">Responsive layout issue with a short deadline. Best helpers are frontend mentors comfortable with CSS grids and media queries.</p>
+        <div class="rec-tags">
+          <span class="tag tag-cat">Web Development</span>
+          <span class="tag tag-high">High</span>
+        </div>
+      </div>
+
+      <!-- Request 2 -->
+      <div class="rec-item">
+        <h3 class="rec-item-title">Looking for Figma feedback on a volunteer event poster</h3>
+        <p class="rec-item-desc">A visual design critique request where feedback on hierarchy, spacing, and messaging would create the most value.</p>
+        <div class="rec-tags">
+          <span class="tag tag-cat">Design</span>
+          <span class="tag tag-medium">Medium</span>
+        </div>
+      </div>
+
+      <!-- Request 3 -->
+      <div class="rec-item">
+        <h3 class="rec-item-title">Need mock interview support for internship applications</h3>
+        <p class="rec-item-desc">Career coaching request focused on confidence-building, behavioral answers, and entry-level frontend interviews.</p>
+        <div class="rec-tags">
+          <span class="tag tag-cat">Career</span>
+          <span class="tag tag-low">Low</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

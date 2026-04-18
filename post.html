@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelpHub AI | Create Request</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    /* Font Setup */
+@font-face {
+    font-family: 'Azatiz';
+    src: url('fonts/azatiz-regular.woff2') format('woff2'); /* Ensure you have the font file */
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --primary-blue: #3b82f6;
+    --bg-dark: #0f172a;
+    --text-white: #f8fafc;
+    --border-gray: #334155;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    font-family: 'Azatiz', sans-serif; /* Azatiz Font applied here */
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Typography specifics for Azatiz */
+h1 {
+    font-size: 2.5rem; /* ~40px */
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    font-size: 1.25rem; /* ~20px */
+    color: #94a3b8;
+}
+
+/* Layout */
+.container {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 0 1rem;
+}
+
+.form-section {
+    background: #1e293b;
+    padding: 2.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-gray);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 0.75rem;
+    background: #0f172a;
+    border: 1px solid var(--border-gray);
+    border-radius: 0.5rem;
+    color: white;
+    font-family: inherit; /* Inherits Azatiz */
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-ai {
+    background: transparent;
+    border: 1px solid var(--primary-blue);
+    color: var(--primary-blue);
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+/* Sidebar */
+.ai-sidebar {
+    background: #1e293b;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border-gray);
+    height: fit-content;
+}
+</style>
+<body>
+    <nav class="navbar">
+        <div class="logo">HelpHub AI</div>
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/explore">Explore</a>
+            <a href="/create-request" class="active">Create Request</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="form-section">
+            <h1>Create request</h1>
+            <p class="subtitle">Turn a rough problem into a clear help request.</p>
+            <p class="description-text">Use built-in AI suggestions for category, urgency, tags, and a stronger description rewrite.</p>
+
+            <form class="request-form">
+                <div class="input-group">
+                    <label>Title</label>
+                    <input type="text" placeholder="What do you need help with?">
+                </div>
+
+                <div class="input-group">
+                    <label>Description</label>
+                    <textarea rows="5" placeholder="Describe your problem in detail..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Tags</label>
+                    <input type="text" placeholder="Add tags (comma separated)">
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select>
+                            <option>Web Development</option>
+                            <option>Design</option>
+                            <option>Career</option>
+                            <option>Academics</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Urgency</label>
+                        <select>
+                            <option>Medium</option>
+                            <option>Critical</option>
+                            <option>High</option>
+                            <option>Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-ai">Apply AI suggestions</button>
+                </div>
+            </form>
+        </div>
+
+        <aside class="ai-sidebar">
+            <div class="ai-header">
+                <span class="sparkle-icon">✨</span>
+                <h2>AI assistant</h2>
+            </div>
+            <h3>Smart request guidance</h3>
+            <p>Your AI assistant will help you refine your request once you start typing.</p>
+        </aside>
+    </main>
+</body>
+</html>

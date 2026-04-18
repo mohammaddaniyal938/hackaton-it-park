@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | HelpHub AI</title>
+    <style>
+        /* CSS Variables for easy updates */
+        :root {
+            --bg-page: #f9fafb;
+            --bg-card: #ffffff;
+            --primary: #6366f1;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            display: flex;
+        }
+
+        /* Sidebar UI */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            padding: 2rem;
+            position: fixed;
+        }
+
+        .logo { font-weight: 800; font-size: 1.2rem; margin-bottom: 2rem; }
+
+        /* Main Content UI */
+        .main-content {
+            margin-left: 240px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header { margin-bottom: 2.5rem; }
+        
+        .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+
+        .header p { color: var(--text-muted); line-height: 1.5; }
+
+        /* Notification Feed */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            background: #ecfdf5;
+            color: var(--success);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .notification-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            transition: transform 0.1s ease;
+        }
+
+        .notification-card:hover {
+            border-color: var(--primary);
+        }
+
+        .icon-box {
+            width: 40px;
+            height: 40px;
+            background: #f3f4f6;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--primary);
+        }
+
+        .notif-content h3 { font-size: 0.95rem; margin-bottom: 4px; }
+
+        .notif-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .time {
+            font-size: 0.8rem;
+            color: #9ca3af;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">HelpHub AI</div>
+        <nav>
+            <p style="color: var(--text-muted); font-size: 0.8rem;">DASHBOARD</p>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="header">
+            <h1>Notifications</h1>
+            <p>Stay updated on requests, helpers, and trust signals in one place.</p>
+        </header>
+
+        <div class="status-pill">
+            <span style="margin-right: 6px;">●</span> Live updates
+        </div>
+
+        <div class="feed">
+            <div class="notification-card">
+                <div class="icon-box">✦</div>
+                <div class="notif-content">
+                    <h3>New AI Match</h3>
+                    <p>Platform intelligence found 3 new helpers for your "Web Design" request.</p>
+                    <div class="time">2 mins ago</div>
+                </div>
+            </div>
+
+            <div class="notification-card">
+                <div class="icon-box">✓</div>
+                <div class="notif-content">
+                    <h3>Request Solved</h3>
+                    <p>Your recent trust signal was verified and the request is now marked complete.</p>
+                    <div class="time">1 hour ago</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
